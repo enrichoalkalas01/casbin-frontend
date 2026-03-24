@@ -81,3 +81,59 @@ export interface SystemConfig {
 }
 
 export type CasbinMode = 'rbac' | 'abac' | 'hybrid'
+
+// ---- Organization ----
+
+export interface Organization {
+  _id: string
+  name: string
+  slug: string
+  description: string
+  avatar: string
+  owner: { _id: string; username: string; email: string } | string
+  settings: {
+    isPublic: boolean
+    allowMemberPost: boolean
+    requireApproval: boolean
+  }
+  isActive: boolean
+  memberCount: number
+  myRole: 'owner' | 'admin' | 'moderator' | 'member' | null
+  isMember: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export type OrgRole = 'owner' | 'admin' | 'moderator' | 'member'
+
+export interface OrgMember {
+  _id: string
+  organization: string
+  user: {
+    _id: string
+    username: string
+    email: string
+    userType: string
+    attributes: Record<string, unknown>
+  }
+  role: OrgRole
+  invitedBy: { _id: string; username: string } | null
+  createdAt: string
+}
+
+export interface OrgPost {
+  _id: string
+  organization: string
+  author: {
+    _id: string
+    username: string
+    email: string
+    userType: string
+  }
+  title: string
+  content: string
+  status: 'draft' | 'published' | 'archived'
+  tags: string[]
+  createdAt: string
+  updatedAt: string
+}

@@ -126,6 +126,33 @@ export const configApi = {
   set: (key: string, value: unknown) => api.put(`/api/config/${key}`, { value }),
 }
 
+// ---- Organizations API ----
+export const orgApi = {
+  list:      ()                             => api.get('/api/organizations'),
+  listAll:   ()                             => api.get('/api/organizations/all'),
+  get:       (id: string)                   => api.get(`/api/organizations/${id}`),
+  create:    (data: object)                 => api.post('/api/organizations', data),
+  update:    (id: string, data: object)     => api.put(`/api/organizations/${id}`, data),
+  delete:    (id: string)                   => api.delete(`/api/organizations/${id}`),
+  toggleStatus: (id: string)               => api.put(`/api/organizations/${id}/status`, {}),
+  join:      (id: string)                   => api.post(`/api/organizations/${id}/join`, {}),
+  leave:     (id: string)                   => api.post(`/api/organizations/${id}/leave`, {}),
+  // Members
+  getMembers:    (id: string)               => api.get(`/api/organizations/${id}/members`),
+  addMember:     (id: string, data: object) => api.post(`/api/organizations/${id}/members`, data),
+  updateMember:  (id: string, userId: string, role: string) =>
+    api.put(`/api/organizations/${id}/members/${userId}`, { role }),
+  removeMember:  (id: string, userId: string) =>
+    api.delete(`/api/organizations/${id}/members/${userId}`),
+  // Posts
+  getPosts:    (id: string)                 => api.get(`/api/organizations/${id}/posts`),
+  createPost:  (id: string, data: object)   => api.post(`/api/organizations/${id}/posts`, data),
+  updatePost:  (id: string, postId: string, data: object) =>
+    api.put(`/api/organizations/${id}/posts/${postId}`, data),
+  deletePost:  (id: string, postId: string) =>
+    api.delete(`/api/organizations/${id}/posts/${postId}`),
+}
+
 // ---- Posts API (demo) ----
 export const postsApi = {
   getAll: () => api.get('/api/posts'),
